@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<title>ختمة قرآن جماعية — النور المبين</title>
+<style>
+  :root { --navy: #14305e; --gold: #c9a24a; --bg: #fbf8f1; --line: #f0e9da; --me: #fdf3df; --ink: #1e2430; --muted: #8a8273; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    font-size: 16px; line-height: 1.7; -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 480px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 18px 28px; }
+  .head { text-align: center; margin-bottom: 20px; }
+  .logo { width: 72px; height: 72px; border-radius: 17px; display: block; margin: 0 auto; box-shadow: 0 2px 8px rgba(20, 48, 94, .18); }
+  .app { margin-top: 8px; color: var(--muted); font-size: 13px; font-weight: 700; }
+  h1 { margin: 6px 0 4px; font-size: 22px; font-weight: 800; color: var(--navy); line-height: 1.5; }
+  .meta { color: #5d5648; font-size: 14px; }
+  .hijri { color: var(--muted); font-size: 12.5px; }
+  .table { background: #fff; border-radius: 18px; padding: 4px 16px; box-shadow: 0 1px 3px rgba(20, 48, 94, .07); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: 0; }
+  .row .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .parts { color: var(--navy); white-space: nowrap; text-align: left; }
+  .row .parts small { display: block; color: var(--muted); font-size: 12px; }
+  .row.me { background: var(--me); margin: 0 -16px; padding: 12px 16px; font-weight: 700; }
+  .row.me .name::after { content: " (أنت)"; color: var(--muted); font-weight: 400; font-size: 13px; }
+  .more { display: block; width: 100%; background: none; border: 0; border-top: 1px solid var(--line); padding: 12px 0; color: var(--navy);
+    font: inherit; font-size: 14.5px; cursor: pointer; text-align: center; }
+  .free { color: var(--muted); font-size: 13.5px; text-align: center; margin: 10px 4px 0; }
+  .actions { display: grid; gap: 10px; margin-top: 22px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; padding: 13px 16px;
+    font-weight: 700; font-size: 16px; text-decoration: none; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .filled { background: var(--navy); color: #fff; }
+  .outlined { border: 1.5px solid var(--navy); color: var(--navy); background: transparent; }
+  .foot { color: var(--muted); font-size: 12.5px; text-align: center; margin: 18px 10px 0; }
+  .bad { text-align: center; background: #fff; border-radius: 18px; padding: 22px 18px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <img class="logo" src="../icon.svg" width="72" height="72" alt="">
+    <div class="app">قرآن النور المبين</div>
+    <h1 id="title">ختمة قرآن جماعية</h1>
+    <div class="meta" id="meta"></div>
+    <div class="hijri" id="hijri"></div>
+  </div>
+
+  <div class="table" id="table" hidden><div id="rows"></div></div>
+  <div class="free" id="free" hidden></div>
+
+  <div class="bad" id="bad" hidden>
+    <b>لم نجد بيانات الختمة</b>
+    <p>يبدو أن الرابط ناقص. اطلب من منشئ الختمة أن يرسله من جديد، وانسخه كاملاً.</p>
+  </div>
+
+  <div class="actions">
+    <a class="btn filled" id="openApp" href="#">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+      افتح في البرنامج
+    </a>
+    <a class="btn outlined" id="install" href="#" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+      ثبّت «النور المبين» من متجر Play
+    </a>
+  </div>
+  <p class="foot">الصفحة لا تحفظ شيئاً: كل بيانات الختمة داخل الرابط نفسه، فلا خادم ولا تكلفة.</p>
+</main>
+
+<script>
+"use strict";
+(function () {
+  // Must match KhatmLink.kt (record v1).
+  var APP_ID = "com.alsadiqlibrary.khatmati";
+  var PLAY = "https://play.google.com/store/apps/details?id=" + APP_ID; // placeholder until the listing is live
+  var GROUP = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ", DIGITS = "23456789";
+  var SHOWN = 8;
+
+  function ar(s) { return String(s).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+
+  function bytesFrom(b64) {
+    var s = b64.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function personalCode(v) {
+    var l2 = v % 23; v = Math.floor(v / 23);
+    var d2 = v % 8; v = Math.floor(v / 8);
+    var d1 = v % 8; v = Math.floor(v / 8);
+    var l1 = v % 23; v = Math.floor(v / 23);
+    var d0 = v % 8; v = Math.floor(v / 8);
+    var l0 = v % 23;
+    return LETTERS[l0] + DIGITS[d0] + LETTERS[l1] + "-" + DIGITS[d1] + DIGITS[d2] + LETTERS[l2];
+  }
+
+  function decode(b64) {
+    var b = bytesFrom(b64), i = 0;
+    function byte() { if (i >= b.length) throw new Error("short"); return b[i++]; }
+    function varint() {
+      var v = 0, mul = 1, x;
+      do { x = byte(); v += (x & 0x7f) * mul; mul *= 128; if (mul > Math.pow(2, 42)) throw new Error("varint"); } while (x & 0x80);
+      return v;
+    }
+    function text(n) {
+      var end = i + n, s = "";
+      if (end > b.length) throw new Error("text");
+      while (i < end) {
+        var x = byte();
+        if (x < 0x80) s += String.fromCharCode(x);
+        else if (x < 0xff) s += String.fromCharCode(0x600 + x - 0x80);
+        else { var hi = byte(), lo = byte(); s += String.fromCharCode(hi * 256 + lo); }
+      }
+      if (i !== end) throw new Error("text");
+      return s;
+    }
+    if (byte() !== 1) throw new Error("version");
+    var id = 0; for (var k = 0; k < 4; k++) id = id * 256 + byte();
+    var flags = byte();
+    var units = [30, 60, 120][flags & 3] || 30;
+    var perMember = (flags & 8) !== 0;
+    var start = varint(), end = start + varint(), number = varint(), rev = varint();
+    var title = text(varint());
+    var count = varint(); if (count > units) throw new Error("count");
+    var members = [];
+    for (var m = 0; m < count; m++) {
+      var h = varint();
+      var name = text(Math.floor(h / 2));
+      var code = "";
+      if (h & 1) code = personalCode(byte() * 65536 + byte() * 256 + byte());
+      var n = varint(), ranges = [];
+      if (n > units) throw new Error("ranges");
+      for (var r = 0; r < n; r++) {
+        var f = varint(), len = varint();
+        if (f < 1 || f + len > units) throw new Error("range");
+        ranges.push([f, f + len]);
+      }
+      members.push({ name: name, code: code, ranges: ranges, end: perMember ? start + varint() : end });
+    }
+    var g = ""; for (var c = 5; c >= 0; c--) { g = GROUP[id % 31] + g; id = Math.floor(id / 31); }
+    return { id: g, title: title, start: start, end: end, units: units, selfBooking: (flags & 4) !== 0, number: number, rev: rev, members: members };
+  }
+
+  function date(d) { return new Date(d * 86400000); }
+  function part(d, opts) {
+    try { return ar(new Intl.DateTimeFormat("ar", Object.assign({ timeZone: "UTC", numberingSystem: "latn" }, opts)).format(date(d))); }
+    catch (e) { return date(d).toISOString().slice(0, 10); }
+  }
+  function hijri(d) {
+    try { return ar(new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { day: "numeric", month: "long", timeZone: "UTC", numberingSystem: "latn" }).format(date(d))); }
+    catch (e) { return ""; }
+  }
+  function hijriYear(d) {
+    try { return ar(new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { year: "numeric", timeZone: "UTC", numberingSystem: "latn" }).format(date(d))); }
+    catch (e) { return ""; }
+  }
+  function sameMonth(a, b) { var x = date(a), y = date(b); return x.getUTCMonth() === y.getUTCMonth() && x.getUTCFullYear() === y.getUTCFullYear(); }
+  function days(n) { return n === 1 ? "يوم واحد" : n === 2 ? "يومان" : n <= 10 ? ar(n) + " أيام" : ar(n) + " يوماً"; }
+  function others(n) { return n === 1 ? "وآخر" : n === 2 ? "وآخران" : n <= 10 ? "و" + ar(n) + " آخرون" : "و" + ar(n) + " آخر"; }
+  function noun(units) { return units === 60 ? ["الحزب", "الأحزاب"] : units === 120 ? ["الربع", "الأرباع"] : ["الجزء", "الأجزاء"]; }
+  function rangesText(units, ranges) {
+    var nn = noun(units);
+    if (ranges.length === 1 && ranges[0][0] === ranges[0][1]) return nn[0] + " " + ar(ranges[0][0]);
+    return nn[1] + " " + ranges.map(function (r) { return r[0] === r[1] ? ar(r[0]) : ar(r[0]) + "–" + ar(r[1]); }).join("، ");
+  }
+  function el(id) { return document.getElementById(id); }
+
+  // #<data> or #<data>.<member code>: everything after # stays in the phone and never reaches the server.
+  var hash = (location.hash || "").replace(/^#/, "").split(".");
+  var raw = hash[0] || "";
+  var me = (hash[1] || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (me.length === 6) me = me.slice(0, 3) + "-" + me.slice(3);
+  var data = null;
+  try { if (raw) data = decode(raw); } catch (e) { data = null; }
+
+  el("install").href = PLAY;
+  var open = el("openApp");
+  if (!data) { el("bad").hidden = false; open.hidden = true; return; }
+
+  // «افتح في البرنامج»: Android browsers open the app (or the Play page when it is not installed).
+  open.href = /Android/i.test(navigator.userAgent)
+    ? "intent://k?d=" + raw + "#Intent;scheme=alnurmubin;package=" + APP_ID + ";S.browser_fallback_url=" + encodeURIComponent(PLAY) + ";end"
+    : "alnurmubin://k?d=" + raw;
+
+  var t = (data.title || "").trim();
+  var title = !t ? "ختمة قرآن جماعية" : /^ختمة/.test(t) ? t : "ختمة «" + t + "»";
+  el("title").textContent = title;
+  document.title = title + " — النور المبين";
+
+  var from = sameMonth(data.start, data.end) ? part(data.start, { day: "numeric" }) : part(data.start, { day: "numeric", month: "long" });
+  var to = part(data.end, { day: "numeric", month: "long" });
+  el("meta").textContent = "من " + from + " إلى " + to + " · " + days(data.end - data.start + 1) + " · الختمة رقم " + ar(data.number);
+  var h1 = hijri(data.start), h2 = hijri(data.end);
+  if (h1 && h2) el("hijri").textContent = "من " + h1 + " إلى " + h2 + " " + hijriYear(data.end);
+
+  var rows = el("rows"), list = data.members;
+  var mine = -1;
+  list.forEach(function (m, i) { if (me && m.code === me && mine < 0) mine = i; });
+  var collapse = list.length > SHOWN + 1 && mine < SHOWN;
+  list.forEach(function (m, i) {
+    var row = document.createElement("div");
+    row.className = "row" + (i === mine ? " me" : "");
+    if (collapse && i >= SHOWN) row.hidden = true;
+    var name = document.createElement("span"); name.className = "name"; name.textContent = m.name;
+    var parts = document.createElement("span"); parts.className = "parts"; parts.textContent = rangesText(data.units, m.ranges);
+    if (m.end !== data.end) { var s = document.createElement("small"); s.textContent = "حتى " + part(m.end, { day: "numeric", month: "long" }); parts.appendChild(s); }
+    row.appendChild(name); row.appendChild(parts);
+    rows.appendChild(row);
+  });
+  if (collapse) {
+    var more = document.createElement("button");
+    more.className = "more"; more.type = "button";
+    more.textContent = "… " + others(list.length - SHOWN);
+    more.onclick = function () { Array.prototype.forEach.call(rows.children, function (r) { r.hidden = false; }); more.remove(); };
+    el("table").appendChild(more);
+  }
+  el("table").hidden = list.length === 0;
+
+  var taken = {};
+  list.forEach(function (m) { m.ranges.forEach(function (r) { for (var u = r[0]; u <= r[1]; u++) taken[u] = 1; }); });
+  var runs = [];
+  for (var u = 1; u <= data.units; u++) if (!taken[u]) { var l = runs[runs.length - 1]; if (l && l[1] + 1 === u) l[1] = u; else runs.push([u, u]); }
+  if (runs.length) {
+    var f = el("free"); f.hidden = false;
+    f.textContent = (data.selfBooking ? "متاح للحجز: " : "غير موزّع: ") + rangesText(data.units, runs) +
+      (data.selfBooking ? " — اختر منه وأخبر منشئ الختمة ليسجّله لك." : "");
+  }
+})();
+</script>
+</body>
+</html>
