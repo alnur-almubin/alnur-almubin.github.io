@@ -60,9 +60,14 @@
   <div class="table" id="table" hidden><div id="rows"></div></div>
   <div class="free" id="free" hidden></div>
 
+  <div class="bad" id="names" hidden>
+    <b>هذه قائمة أسماء</b>
+    <p id="namesText"></p>
+  </div>
+
   <div class="bad" id="bad" hidden>
-    <b>لم نجد بيانات الختمة</b>
-    <p>يبدو أن الرابط ناقص. اطلب من منشئ الختمة أن يرسله من جديد، وانسخه كاملاً.</p>
+    <b id="badTitle">لم نجد بيانات الختمة</b>
+    <p id="badText">يبدو أن الرابط ناقص. اطلب من منشئ الختمة أن يرسله من جديد، وانسخه كاملاً.</p>
   </div>
 
   <div class="actions">
@@ -75,7 +80,7 @@
       ثبّت «النور المبين» من متجر Play
     </a>
   </div>
-  <p class="foot">الصفحة لا تحفظ شيئاً: كل بيانات الختمة داخل الرابط نفسه، فلا خادم ولا تكلفة.</p>
+  <p class="foot" id="foot">الصفحة لا تحفظ شيئاً: كل بيانات الختمة داخل الرابط نفسه، فلا خادم ولا تكلفة.</p>
 </main>
 
 <script>
@@ -188,6 +193,33 @@
 
   el("install").href = PLAY;
   var open = el("openApp");
+
+  // #N1.<data>: a names list («جماعتي»), not a khatm. Must match NameListShare.kt: the app looks for "/k#N1." in the address.
+  if (raw === "N1") {
+    var names = null;
+    try { names = new TextDecoder("utf-8", { fatal: true }).decode(bytesFrom(hash[1] || "")).split("\n").map(function (l) { return l.trim(); }).filter(Boolean); }
+    catch (e) { names = null; }
+    var listTitle = "";
+    if (names && names.length && names[0].indexOf("قائمة:") === 0) listTitle = names.shift().slice(6).trim();
+    el("title").textContent = "قائمة أسماء";
+    document.title = "قائمة أسماء — النور المبين";
+    el("foot").textContent = "الصفحة لا تحفظ شيئاً: الأسماء داخل الرابط نفسه.";
+    if (!names || !names.length) {
+      el("badTitle").textContent = "لم نجد الأسماء";
+      el("badText").textContent = "يبدو أن الرابط ناقص. اطلب من صاحب القائمة أن يرسله من جديد، وانسخه كاملاً.";
+      el("bad").hidden = false; open.hidden = true; return;
+    }
+    var n = names.length;
+    var count = n === 1 ? "اسم واحد" : n === 2 ? "اسمان" : n % 100 >= 3 && n % 100 <= 10 ? ar(n) + " أسماء" : n % 100 <= 2 ? ar(n) + " اسم" : ar(n) + " اسماً";
+    el("meta").textContent = (listTitle ? "«" + listTitle + "» · " : "") + count;
+    el("namesText").textContent = "افتحها في البرنامج لتحفظها في «جماعتي»، كل اسم مع رمزه.";
+    el("names").hidden = false;
+    var addr = "://k/k#N1." + hash[1].replace(/[^A-Za-z0-9_-]/g, "");
+    open.href = /Android/i.test(navigator.userAgent)
+      ? "intent" + addr + "#Intent;scheme=alnurmubin;package=" + APP_ID + ";S.browser_fallback_url=" + encodeURIComponent(PLAY) + ";end"
+      : "alnurmubin" + addr;
+    return;
+  }
   if (!data) { el("bad").hidden = false; open.hidden = true; return; }
 
   // «افتح في البرنامج»: Android browsers open the app (or the Play page when it is not installed).
