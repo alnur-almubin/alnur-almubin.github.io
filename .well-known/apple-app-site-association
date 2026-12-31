@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["BKS4X9K22X.com.alsadiqlibrary.khatmati"],
+        "components": [
+          { "/": "/k", "#": "?*", "comment": "A khatm or names-list link: its data is after the #" },
+          { "/": "/k/", "#": "?*", "comment": "The same with a closing slash" }
+        ]
+      }
+    ]
+  }
+}
